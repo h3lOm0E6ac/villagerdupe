@@ -65,7 +65,7 @@ final class VillagerDupeCommand {
     selectEmerald(player, emeraldSlot);
     targetId = villager.getId();
     targetUuid = villager.getUUID();
-    return "VillagerDupe armed; waiting for horse armor, carpet, or saddle in the villager's hand";
+    return "VillagerDupe armed; waiting for any non-empty item in the villager's hand";
   }
 
   String toggleAuto(String filterToken) {
@@ -278,10 +278,11 @@ final class VillagerDupeCommand {
   }
 
   private enum Filter {
-    ALL("all", "all supported items"),
+    ALL("all", "any non-empty item"),
     SADDLE("saddle", "saddles"),
     HORSE_ARMOR("horse_armor", "horse armor"),
-    CARPET("carpet", "carpets");
+    CARPET("carpet", "carpets"),
+    ENCHANTED_BOOKS("enchanted_books", "enchanted books");
 
     private final String token;
     private final String label;
@@ -293,7 +294,7 @@ final class VillagerDupeCommand {
 
     private boolean matches(ItemStack stack) {
       return switch (this) {
-        case ALL -> SADDLE.matches(stack) || HORSE_ARMOR.matches(stack) || CARPET.matches(stack);
+        case ALL -> !stack.isEmpty();
         case SADDLE -> stack.is(Items.SADDLE);
         case HORSE_ARMOR -> stack.is(Items.LEATHER_HORSE_ARMOR)
             || stack.is(Items.COPPER_HORSE_ARMOR) || stack.is(Items.IRON_HORSE_ARMOR)
@@ -301,6 +302,7 @@ final class VillagerDupeCommand {
             || stack.is(Items.NETHERITE_HORSE_ARMOR);
         case CARPET -> stack.is(ItemTags.WOOL_CARPETS)
             || stack.is(Items.MOSS_CARPET) || stack.is(Items.PALE_MOSS_CARPET);
+        case ENCHANTED_BOOKS -> stack.is(Items.ENCHANTED_BOOK);
       };
     }
 

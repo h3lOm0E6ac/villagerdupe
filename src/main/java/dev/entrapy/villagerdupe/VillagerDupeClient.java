@@ -33,7 +33,8 @@ public final class VillagerDupeClient implements ClientModInitializer {
                 .executes(context -> toggleAuto(context, "all"))
                 .then(literal("saddle").executes(context -> toggleAuto(context, "saddle")))
                 .then(literal("horse_armor").executes(context -> toggleAuto(context, "horse_armor")))
-                .then(literal("carpet").executes(context -> toggleAuto(context, "carpet"))))));
+                .then(literal("carpet").executes(context -> toggleAuto(context, "carpet")))
+                .then(literal("enchanted_books").executes(context -> toggleAuto(context, "enchanted_books"))))));
   }
 
   private int toggleAuto(
